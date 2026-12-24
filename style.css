@@ -1128,3 +1128,18 @@ footer img {
 footer a { color: inherit; }
 #eventos-buffets, #controls { scroll-margin-top: 84px; }
 body:has(.overlay.open, .modal-overlay.open) { overflow: hidden; }
+
+/* === ANIMAÇÕES === */
+.hero-banner img { animation: zoomBanner 14s ease-in-out infinite alternate; }
+.hero-content > * { animation: subir 0.7s ease both; }
+.hero-content p { animation-delay: 0.15s; }
+.hero-actions { animation-delay: 0.3s; }
+@keyframes zoomBanner { to { transform: scale(1.1); } }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } }
+
+.revelar { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.revelar.visivel { opacity: 1; transform: none; }
+
+.btn-primary:active, .btn-secondary:active, .filter-btn:active, .cart-btn:active,
+.quote-submit-btn:active, .whatsapp-btn:active, .qty-btn:active { transform: scale(0.95); }
+.card-img-wrap:active img { transform: scale(1.06); }

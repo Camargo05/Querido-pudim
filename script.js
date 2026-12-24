@@ -466,3 +466,27 @@ aplicarFiltros();
 atualizarEstimativaEvento();
 renderizarDepoimentos();
 atualizarCarrinho();
+
+// === ANIMAÇÕES ===
+const revelador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visivel');
+    revelador.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.how-section, .how-section li, .section-header, .event-photo-card, .highlight-box, .quote-card, .carousel-wrapper')
+  .forEach(el => {
+    el.classList.add('revelar');
+    revelador.observe(el);
+  });
+
+// Arrastar os depoimentos com o dedo
+let toqueX = 0;
+const areaDepoimentos = document.getElementById('carousel-wrapper');
+areaDepoimentos.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
+areaDepoimentos.addEventListener('touchend', e => {
+  const distancia = e.changedTouches[0].clientX - toqueX;
+  if (Math.abs(distancia) > 50) mudarSlide(distancia < 0 ? 1 : -1);
+}, { passive: true });
