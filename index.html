@@ -37,10 +37,16 @@
     <button class="cart-btn" id="cart-btn-header" onclick="toggleCart()">
       Sacola (<span id="cart-count">0</span>)
     </button>
+    <nav class="menu">
+      <a href="#inicio">Cardápio</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#depoimentos">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </header>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-tela="inicio">
     <div class="hero-banner">
       <img src="banner-pudim.jpeg" alt="Banner Querido Pudim">
       <div class="hero-content">
@@ -55,8 +61,18 @@
     </div>
   </section>
 
+  <!-- DESTAQUE -->
+  <section class="destaque" data-tela="inicio">
+    <img src="pudim-individual-120g.jpeg" alt="Pudim Tradicional 120g">
+    <div>
+      <h2>O mais pedido</h2>
+      <p>Pudim Tradicional 120g, por R$ 11,50</p>
+      <button class="add-btn" onclick="adicionarAoCarrinho(1, 1)">+ Adicionar</button>
+    </div>
+  </section>
+
   <!-- BUSCA E FILTROS -->
-  <section class="controls" id="controls">
+  <section class="controls" data-tela="inicio" id="controls">
     <div class="search-box">
       <span class="search-icon">🔍</span>
       <input type="text" id="search-input" placeholder="Buscar sabor ou tamanho..." oninput="aplicarFiltros()" />
@@ -70,10 +86,10 @@
   </section>
 
   <!-- CATÁLOGO -->
-  <main class="catalog" id="catalog"></main>
+  <main class="catalog" data-tela="inicio" id="catalog"></main>
 
   <!-- COMO PEDIR -->
-  <section class="how-section">
+  <section class="how-section" data-tela="inicio">
     <h2>Como pedir</h2>
     <ol>
       <li><strong>Escolha os pudins</strong> e toque em “Adicionar”.</li>
@@ -82,8 +98,27 @@
     </ol>
   </section>
 
+  <!-- GUIA DE TAMANHOS -->
+  <section class="how-section" data-tela="inicio">
+    <h2>Qual tamanho escolher?</h2>
+    <div class="guia">
+      <div><strong>120g</strong>Porção individual<br>R$ 11,50</div>
+      <div><strong>250g</strong>Para dividir em casa<br>R$ 23,50</div>
+      <div><strong>1,2kg</strong>Festas e almoços em família<br>R$ 65,00</div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="how-section faq" data-tela="inicio">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Vocês entregam?</summary><p>Sim, ou você pode retirar no local. A taxa de entrega é combinada pelo WhatsApp.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>Pix, cartão de crédito ou débito e dinheiro.</p></details>
+    <details><summary>Posso encomendar para uma data?</summary><p>Sim. Informe a data na sacola e aguarde a confirmação da loja.</p></details>
+    <details><summary>Fazem pedidos grandes?</summary><p>Sim, a partir de 20 unidades. Peça o orçamento na tela <a href="#eventos">Eventos</a>.</p></details>
+  </section>
+
   <!-- EVENTOS, BUFFETS & ENCOMENDAS GRANDES -->
-  <section class="events-section" id="eventos-buffets">
+  <section class="events-section" data-tela="eventos" id="eventos-buffets">
     <div class="section-header">
       <span>Atendimento corporativo & festas</span>
       <h2>Pedidos Grandes, Buffets & Eventos</h2>
@@ -196,7 +231,7 @@
   </section>
 
   <!-- DEPOIMENTOS / CARROSSEL -->
-  <section class="testimonials-section">
+  <section class="testimonials-section" data-tela="depoimentos">
     <div class="section-header">
       <span>Quem provou, aprovou</span>
       <h2>O que dizem nossos clientes</h2>
@@ -207,6 +242,16 @@
       <div class="carousel-track" id="carousel-track"></div>
       <button class="carousel-arrow next" onclick="mudarSlide(1)" aria-label="Próximo depoimento">›</button>
       <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="how-section" data-tela="contato">
+    <h2>Fale com a gente</h2>
+    <p>Tire dúvidas ou faça sua encomenda.</p>
+    <div class="contato-acoes">
+      <a class="btn-primary" href="https://wa.me/5518996605580" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn-primary" href="https://www.instagram.com/queridoopudim/" target="_blank" rel="noopener">Ver o Instagram</a>
     </div>
   </section>
 

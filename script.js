@@ -490,3 +490,18 @@ areaDepoimentos.addEventListener('touchend', e => {
   const distancia = e.changedTouches[0].clientX - toqueX;
   if (Math.abs(distancia) > 50) mudarSlide(distancia < 0 ? 1 : -1);
 }, { passive: true });
+
+// === TELAS ===
+function mostrarTela() {
+  const destino = location.hash.slice(1);
+  let tela = destino === 'eventos-buffets' ? 'eventos' : destino;
+  if (!['eventos', 'depoimentos', 'contato'].includes(tela)) tela = 'inicio';
+
+  document.querySelectorAll('[data-tela]').forEach(el => { el.hidden = el.dataset.tela !== tela; });
+  document.querySelectorAll('.menu a').forEach(a => a.classList.toggle('ativa', a.hash === '#' + tela));
+
+  if (destino === 'controls') document.getElementById('controls').scrollIntoView();
+  else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', mostrarTela);
+mostrarTela();

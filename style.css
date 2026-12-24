@@ -1143,3 +1143,34 @@ body:has(.overlay.open, .modal-overlay.open) { overflow: hidden; }
 .btn-primary:active, .btn-secondary:active, .filter-btn:active, .cart-btn:active,
 .quote-submit-btn:active, .whatsapp-btn:active, .qty-btn:active { transform: scale(0.95); }
 .card-img-wrap:active img { transform: scale(1.06); }
+
+/* === MENU E TELAS === */
+[hidden] { display: none !important; }
+header { flex-wrap: wrap; }
+.menu { width: 100%; display: flex; justify-content: center; gap: 4px; }
+.menu a { flex: 1; max-width: 140px; text-align: center; padding: 8px 4px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.menu a.ativa { color: var(--text-main); border-bottom-color: var(--accent); }
+.contato-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+#controls { scroll-margin-top: 130px; }
+.toast { top: 130px; }
+
+/* === RODAPÉ NO FIM DA TELA === */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 0; }
+body > section, body > main { width: 100%; }
+body > .hero { margin-bottom: 0; }
+.how-section, .events-section, .testimonials-section { margin-bottom: 56px; }
+footer { margin-top: auto; padding-bottom: 108px; }
+
+/* === DESTAQUE, GUIA E PERGUNTAS === */
+.destaque { max-width: 960px; margin: 0 auto; padding: 20px 20px 0; display: flex; gap: 16px; align-items: center; }
+.destaque img { width: 120px; height: 120px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+.destaque h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.destaque p { color: var(--text-muted); margin-bottom: 10px; }
+.how-section:not([hidden]) ~ .how-section { margin-top: 0; }
+.catalog { margin-bottom: 0; }
+.guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.guia div { background: var(--badge-bg); border-radius: 14px; padding: 14px; font-size: 0.88rem; }
+.guia strong { display: block; font-size: 1.3rem; }
+.faq details { max-width: 560px; margin: 0 auto; text-align: left; border-bottom: 1px solid var(--border-soft); }
+.faq summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+.faq p { padding-bottom: 14px; color: var(--text-muted); }
