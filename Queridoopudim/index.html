@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Querido Pudim | Doçuras Artesanais</title>
+
+  <meta name="description" content="Pudim artesanal cremoso e sem furinhos. Peça pelo WhatsApp, com entrega ou retirada." />
+  <meta name="theme-color" content="#FFFDF7" />
+  <link rel="icon" href="logo-querido-pudim.jpg" />
+
+  <!-- Open Graph / Preview no WhatsApp e Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Querido Pudim | Doçuras Artesanais" />
+  <meta property="og:description" content="Pudim cremoso, sem furinhos e feito com amor. Veja o cardápio, monte sua sacola e peça direto pelo WhatsApp!" />
+  <meta property="og:image" content="https://SEU-DOMINIO.vercel.app/banner-pudim.jpeg" />
+  <meta property="og:url" content="https://SEU-DOMINIO.vercel.app/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#" class="brand">
+      <img src="logo-querido-pudim.jpg" alt="Logo Querido Pudim" class="brand-logo">
+      <div>
+        <h1>Querido Pudim</h1>
+        <span>Aberto para encomendas</span>
+      </div>
+    </a>
+    <button class="cart-btn" id="cart-btn-header" onclick="toggleCart()">
+      Sacola (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-banner">
+      <img src="banner-pudim.jpeg" alt="Banner Querido Pudim">
+      <div class="hero-content">
+        <h2>Feito com amor, cremoso e sem furinhos.</h2>
+        <p>Doçuras artesanais sob encomenda e pronta entrega. Monte sua sacola e finalize direto no WhatsApp.</p>
+        <div class="hero-actions">
+          <a href="#controls" class="btn-primary">Ver Cardápio</a>
+          <a href="#eventos-buffets" class="btn-secondary">Buffets & Eventos</a>
+          <a href="https://www.instagram.com/queridoopudim/" target="_blank" class="insta-link">@queridoopudim</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCA E FILTROS -->
+  <section class="controls" id="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Buscar sabor ou tamanho..." oninput="aplicarFiltros()" />
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterProducts('individual', this)">Individuais</button>
+      <button class="filter-btn" onclick="filterProducts('tradicional', this)">Tradicional</button>
+      <button class="filter-btn" onclick="filterProducts('especiais', this)">Kits & Especiais</button>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <main class="catalog" id="catalog"></main>
+
+  <!-- COMO PEDIR -->
+  <section class="how-section">
+    <h2>Como pedir</h2>
+    <ol>
+      <li><strong>Escolha os pudins</strong> e toque em “Adicionar”.</li>
+      <li><strong>Abra a sacola</strong> e informe nome, data, entrega ou retirada e pagamento (Pix, cartão ou dinheiro).</li>
+      <li><strong>Envie no WhatsApp</strong> e aguarde a confirmação da loja.</li>
+    </ol>
+  </section>
+
+  <!-- EVENTOS, BUFFETS & ENCOMENDAS GRANDES -->
+  <section class="events-section" id="eventos-buffets">
+    <div class="section-header">
+      <span>Atendimento corporativo & festas</span>
+      <h2>Pedidos Grandes, Buffets & Eventos</h2>
+      <p>Caixas organizadas e potinhos lacrados com a identidade da Querido Pudim para casamentos, aniversários, confraternizações e revenda.</p>
+    </div>
+
+    <div class="events-grid">
+      <div class="events-gallery">
+        <div class="event-photo-card">
+          <img src="eventos-potinhos.jpeg" alt="Mini pudins lacrados para eventos">
+          <div class="event-photo-caption">
+            <strong>Porções Individuais Lacradas</strong>
+            <span>Prontas para mesas de doces, kits lanche e lembrancinhas.</span>
+          </div>
+        </div>
+
+        <div class="event-photo-card">
+          <img src="eventos-caixas.jpeg" alt="Caixas de pudim organizadas para transporte">
+          <div class="event-photo-caption">
+            <strong>Caixas para Transporte</strong>
+            <span>Acomodação firme para grandes quantidades e buffets.</span>
+          </div>
+        </div>
+
+        <div class="events-highlights">
+          <div class="highlight-box">
+            <strong>Caixas Sob Medida</strong>
+            <span>Montagem a partir de 20 unidades com agendamento prévio.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Identidade Visual</strong>
+            <span>Tampa lacrada com adesivo da casa para valorizar o evento.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Condição Especial</strong>
+            <span>Valores sob consulta conforme volume e data de retirada.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <h3>Solicitar Orçamento de Evento</h3>
+        <p class="quote-sub">Simule uma prévia e envie os detalhes direto para o WhatsApp da loja.</p>
+
+        <form class="quote-form" id="quote-form" onsubmit="enviarOrcamentoWhatsApp(event)">
+          <div class="quote-row">
+            <label>
+              Seu nome *
+              <input type="text" id="quote-name" placeholder="Ex: Ana Paula" required />
+            </label>
+            <label>
+              Tipo de pedido *
+              <select id="quote-type" onchange="atualizarEstimativaEvento()">
+                <option value="Buffet / Casamento">Buffet / Casamento</option>
+                <option value="Aniversário / Festa">Aniversário / Festa</option>
+                <option value="Empresa / Confraternização">Empresa / Confraternização</option>
+                <option value="Revenda / Encomenda">Revenda / Encomenda</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="quote-row">
+            <label>
+              Quantidade aproximada *
+              <input type="number" id="quote-qty" min="20" step="1" value="50" oninput="atualizarEstimativaEvento()" required />
+            </label>
+            <label>
+              Formato *
+              <select id="quote-format" onchange="atualizarEstimativaEvento()">
+                <option value="Potinho 120g">Potinho 120g (referência R$ 11,50)</option>
+                <option value="Tradicional 250g">Tradicional 250g (referência R$ 23,50)</option>
+                <option value="Forma 1,2kg">Forma 1,2kg (referência R$ 65,00)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="quote-row">
+            <label>
+              Data do evento *
+              <input type="date" id="quote-date" required />
+            </label>
+            <label>
+              Entrega ou retirada
+              <select id="quote-fulfillment">
+                <option value="Retirada combinada">Retirada combinada</option>
+                <option value="Entrega no local">Entrega no local</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Observações (rótulo, horário, local)
+            <textarea id="quote-notes" rows="2" placeholder="Ex: entregar até 15h, confirmar desconto por volume..."></textarea>
+          </label>
+
+          <div class="estimate-box">
+            <div>
+              <span>Prévia de tabela (sem desconto)</span>
+              <div id="quote-summary" style="font-size:0.78rem; color:var(--text-muted);">50x Potinho 120g</div>
+            </div>
+            <strong id="quote-estimate">R$ 575,00</strong>
+          </div>
+
+          <button type="submit" class="quote-submit-btn">
+            Pedir Orçamento no WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS / CARROSSEL -->
+  <section class="testimonials-section">
+    <div class="section-header">
+      <span>Quem provou, aprovou</span>
+      <h2>O que dizem nossos clientes</h2>
+    </div>
+
+    <div class="carousel-wrapper" id="carousel-wrapper">
+      <button class="carousel-arrow prev" onclick="mudarSlide(-1)" aria-label="Depoimento anterior">‹</button>
+      <div class="carousel-track" id="carousel-track"></div>
+      <button class="carousel-arrow next" onclick="mudarSlide(1)" aria-label="Próximo depoimento">›</button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo-querido-pudim.jpg" alt="Logo Querido Pudim">
+    <p><strong>Querido Pudim</strong> • Doçuras Artesanais</p>
+    <p><a href="https://wa.me/5518996605580" target="_blank" rel="noopener">WhatsApp: (18) 99660-5580</a> • <a href="https://www.instagram.com/queridoopudim/" target="_blank" rel="noopener">Instagram: @queridoopudim</a></p>
+  </footer>
+
+  <!-- BARRA FLUTUANTE DA SACOLA -->
+  <div class="floating-cart-bar" id="floating-cart-bar" onclick="toggleCart()">
+    <span id="floating-cart-count">0 itens na sacola</span>
+    <strong id="floating-cart-total">Ver Sacola • R$ 0,00</strong>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL DE DETALHES DO PRODUTO -->
+  <div class="modal-overlay" id="product-modal" onclick="closeModalOnOutside(event)">
+    <div class="modal-box">
+      <img id="modal-img" src="" alt="">
+      <div class="modal-content">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <h3 id="modal-title"></h3>
+          <button class="close-btn" onclick="closeModal()" style="font-size:1.4rem; line-height:1;">×</button>
+        </div>
+        <p id="modal-desc"></p>
+        <div class="modal-actions">
+          <div class="modal-qty">
+            <button onclick="changeModalQty(-1)">-</button>
+            <span id="modal-qty-val">1</span>
+            <button onclick="changeModalQty(1)">+</button>
+          </div>
+          <button class="add-btn" id="modal-add-btn" style="flex:1; padding:12px; font-size:0.95rem;"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRINHO LATERAL -->
+  <div class="overlay" id="cart-overlay" onclick="closeCartOnOutside(event)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Sua Sacola</h3>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="checkout-form">
+        <input type="text" id="client-name" placeholder="Seu nome *" oninput="salvarDadosCliente()" required />
+        <select id="delivery-type" onchange="toggleAddress()">
+          <option value="Entrega">Entrega (Delivery)</option>
+          <option value="Retirada">Retirada no local</option>
+        </select>
+        <input type="text" id="client-address" placeholder="Endereço completo para entrega *" oninput="salvarDadosCliente()" />
+        <label class="date-label">Para quando? (vazio = o quanto antes)
+          <input type="date" id="order-date" />
+        </label>
+        <select id="payment-method" onchange="toggleChangeField()">
+          <option value="Pix">Pagamento via Pix</option>
+          <option value="Cartão">Cartão (Crédito/Débito)</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+        <input type="text" id="change-for" placeholder="Troco para quanto? (opcional)" style="display: none;" />
+        <textarea id="order-notes" rows="2" placeholder="Observações (ex: calda extra, sem talher...)"></textarea>
+
+        <p class="delivery-fee-note" id="fee-note">A taxa de entrega é combinada pelo WhatsApp e não está no total.</p>
+
+        <div class="total-row">
+          <span>Total dos itens:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+
+        <button class="whatsapp-btn" onclick="sendWhatsApp()">
+          Enviar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
