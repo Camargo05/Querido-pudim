@@ -43,6 +43,7 @@
     <nav class="menu">
       <a href="#inicio">Cardápio</a>
       <a href="#eventos">Eventos</a>
+      <a href="#videos">Vídeos</a>
       <a href="#depoimentos">Avaliações</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -85,6 +86,7 @@
       <button class="filter-btn" onclick="filterProducts('individual', this)">Individuais</button>
       <button class="filter-btn" onclick="filterProducts('tradicional', this)">Tradicional</button>
       <button class="filter-btn" onclick="filterProducts('especiais', this)">Kits & Especiais</button>
+      <button class="filter-btn" onclick="filterProducts('brigadeiros', this)">Brigadeiros</button>
     </div>
   </section>
 
@@ -114,7 +116,7 @@
   <!-- PERGUNTAS FREQUENTES -->
   <section class="how-section faq" data-tela="inicio">
     <h2>Perguntas frequentes</h2>
-    <details><summary>Vocês entregam?</summary><p>Sim, ou você pode retirar no local. A taxa de entrega é combinada pelo WhatsApp.</p></details>
+    <details><summary>Vocês entregam?</summary><p>Sim, ou você pode retirar no local. A taxa é de R$ 6,00 dentro da cidade; para outras cidades, é combinada pelo WhatsApp.</p></details>
     <details><summary>Quais as formas de pagamento?</summary><p>Pix, cartão de crédito ou débito e dinheiro.</p></details>
     <details><summary>Posso encomendar para uma data?</summary><p>Sim. Informe a data na sacola e aguarde a confirmação da loja.</p></details>
     <details><summary>Fazem pedidos grandes?</summary><p>Sim, a partir de 20 unidades. Peça o orçamento na tela <a href="#eventos">Eventos</a>.</p></details>
@@ -248,6 +250,32 @@
     </div>
   </section>
 
+  <!-- VÍDEOS -->
+  <section class="how-section" data-tela="videos">
+    <h2>Nossos vídeos</h2>
+    <div class="videos-grid" id="videos-track">
+      <article class="video-card">
+        <h3>Nossos doces</h3>
+        <iframe class="reel" src="https://www.instagram.com/p/DeTEvdZtlSK/embed" title="Nossos doces" loading="lazy" allowfullscreen></iframe>
+        <a class="add-btn" href="https://www.instagram.com/p/DeTEvdZtlSK/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </article>
+      <article class="video-card">
+        <h3>Pudim unitário de 120g</h3>
+        <iframe class="reel" src="https://www.instagram.com/p/DgvRY-wRbDq/embed" title="Pudim unitário de 120g" loading="lazy" allowfullscreen></iframe>
+        <a class="add-btn" href="https://www.instagram.com/p/DgvRY-wRbDq/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </article>
+      <article class="video-card">
+        <h3>Mais da Querido Pudim</h3>
+        <iframe class="reel" src="https://www.instagram.com/p/DeTA3d-N2dg/embed" title="Mais da Querido Pudim" loading="lazy" allowfullscreen></iframe>
+        <a class="add-btn" href="https://www.instagram.com/p/DeTA3d-N2dg/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </article>
+    </div>
+    <div class="videos-nav">
+      <button type="button" onclick="mudarVideo(-1)" aria-label="Vídeo anterior">‹</button>
+      <button type="button" onclick="mudarVideo(1)" aria-label="Próximo vídeo">›</button>
+    </div>
+  </section>
+
   <!-- CONTATO -->
   <section class="how-section" data-tela="contato">
     <h2>Fale com a gente</h2>
@@ -316,7 +344,6 @@
           <option value="Entrega">Entrega (Delivery)</option>
           <option value="Retirada">Retirada no local</option>
         </select>
-        <select id="bairro" onchange="toggleAddress()" style="display:none"></select>
         <input type="text" id="client-address" placeholder="Endereço completo para entrega *" oninput="salvarDadosCliente()" />
         <label class="date-label">Para quando? (vazio = o quanto antes)
           <input type="date" id="order-date" />
@@ -329,10 +356,10 @@
         <input type="text" id="change-for" placeholder="Troco para quanto? (opcional)" style="display: none;" />
         <textarea id="order-notes" rows="2" placeholder="Observações (ex: calda extra, sem talher...)"></textarea>
 
-        <p class="delivery-fee-note" id="fee-note">A taxa de entrega é combinada pelo WhatsApp e não está no total.</p>
+        <p class="delivery-fee-note" id="fee-note">Entrega na cidade: R$ 6,00. Para outras cidades, a taxa é combinada pelo WhatsApp.</p>
 
         <div class="total-row">
-          <span>Total:</span>
+          <span>Total dos itens:</span>
           <span id="cart-total">R$ 0,00</span>
         </div>
 

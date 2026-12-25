@@ -1200,3 +1200,22 @@ header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .brand span.fechado { color: #b23b2e; }
 #instalar-area { margin-top: 18px; }
 #instalar-dica { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); }
+
+/* === VÍDEOS === */
+.reel { width: 100%; max-width: 400px; height: 640px; border: 0; border-radius: 16px; background: #fff; }
+
+.videos-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.video-card { flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--border-soft); border-radius: 20px; background: #fff; }
+.video-card h3 { font-size: 1rem; }
+.video-card .reel { height: 560px; border-radius: 12px; }
+.video-card a { text-decoration: none; text-align: center; }
+
+/* === CARROSSEL DE VÍDEOS === */
+.videos-grid { --w: min(72vw, 330px); flex-wrap: nowrap; justify-content: flex-start; gap: 12px; transition: transform .45s ease; }
+.videos-grid .video-card { position: relative; flex: 0 0 var(--w); filter: blur(5px); opacity: .55; transform: scale(.9); transition: filter .4s, opacity .4s, transform .4s; }
+.videos-grid .video-card.ativo { filter: none; opacity: 1; transform: none; }
+.video-card:not(.ativo)::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
+.how-section[data-tela="videos"] { overflow: hidden; }
+.videos-nav { display: flex; justify-content: center; gap: 16px; margin-top: 14px; }
+.videos-nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.6rem; cursor: pointer; }
+.videos-grid .reel { height: min(560px, 55vh); }

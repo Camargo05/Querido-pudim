@@ -4,15 +4,6 @@ const WHATSAPP_LOJA = "5518996605580";
 // Preencha para ativar. 0 = domingo ... 6 = sábado. Dia sem linha = fechado.
 // Exemplo: { 2: ['09:00', '18:00'], 6: ['09:00', '13:00'] }
 const HORARIOS = {};
-// Exemplo: { 'Centro': 5, 'Vila Nova': 8 }
-const TAXAS_BAIRRO = {};
-
-function bairroEscolhido() {
-  const entrega = document.getElementById('delivery-type').value === 'Entrega';
-  return entrega ? document.getElementById('bairro').value : '';
-}
-function taxaEntrega() { return TAXAS_BAIRRO[bairroEscolhido()] || 0; }
-
 const produtos = [
   {
     id: 1,
@@ -40,6 +31,15 @@ const produtos = [
     descricao: "Forma grande de 1,2kg do nosso pudim tradicional, cremoso e sem furinhos, para festas e almoços em família.",
     preco: 65.00,
     imagem: "pudim-1.200kg.jpeg"
+  },
+  {
+    id: 4,
+    nome: "Caixa de Brigadeiros Gourmet",
+    categoria: "brigadeiros",
+    tag: "Preço a confirmar",
+    descricao: "Caixa com 10 brigadeiros gourmet sortidos.",
+    preco: 30.00, // PREÇO PROVISÓRIO: trocar pelo valor real
+    imagem: "caixa-brigadeiros.jpg"
   }
 ];
 
@@ -339,7 +339,7 @@ function atualizarCarrinho() {
   const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
 
   countEl.innerText = totalItens;
-  totalEl.innerText = formatarMoeda(totalValor + (totalItens ? taxaEntrega() : 0));
+  totalEl.innerText = formatarMoeda(totalValor);
 
   document.getElementById('floating-cart-count').innerText =
     totalItens === 1 ? '1 item na sacola' : `${totalItens} itens na sacola`;
@@ -380,11 +380,8 @@ function closeCartOnOutside(e) {
 function toggleAddress() {
   const tipo = document.getElementById('delivery-type').value;
   document.getElementById('client-address').style.display = tipo === 'Entrega' ? 'block' : 'none';
-  const temBairros = Object.keys(TAXAS_BAIRRO).length > 0;
-  document.getElementById('bairro').style.display = temBairros && tipo === 'Entrega' ? 'block' : 'none';
   const nota = document.getElementById('fee-note');
-  nota.style.display = tipo === 'Entrega' && !taxaEntrega() ? 'block' : 'none';
-  atualizarCarrinho();
+  nota.style.display = tipo === 'Entrega' ? 'block' : 'none';
 }
 
 function toggleChangeField() {
@@ -429,10 +426,6 @@ function sendWhatsApp() {
     alert('Por favor, informe seu nome.');
     return;
   }
-  if (tipo === 'Entrega' && Object.keys(TAXAS_BAIRRO).length && !bairroEscolhido()) {
-    alert('Por favor, escolha o bairro.');
-    return;
-  }
   if (tipo === 'Entrega' && !endereco) {
     alert('Por favor, informe o endereço para entrega.');
     return;
@@ -463,11 +456,8 @@ function sendWhatsApp() {
   if (obs) {
     mensagem += `*Obs:* ${obs}\n`;
   }
-  const taxa = taxaEntrega();
-  if (bairroEscolhido()) mensagem += `*Bairro:* ${bairroEscolhido()}\n`;
-  if (taxa) mensagem += `*Taxa de entrega:* ${formatarMoeda(taxa)}\n`;
-  mensagem += `\n*Total:* ${formatarMoeda(total + taxa)}`;
-  if (tipo === 'Entrega' && !taxa) mensagem += ` (+ taxa de entrega a combinar)`;
+  mensagem += `\n*Total dos itens:* ${formatarMoeda(total)}`;
+  if (tipo === 'Entrega') mensagem += `\n*Entrega:* R$ 6,00 na cidade; outras cidades a combinar`;
 
   const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
   window.open(url, '_blank');
@@ -518,7 +508,7 @@ areaDepoimentos.addEventListener('touchend', e => {
 function mostrarTela() {
   const destino = location.hash.slice(1);
   let tela = destino === 'eventos-buffets' ? 'eventos' : destino;
-  if (!['eventos', 'depoimentos', 'contato'].includes(tela)) tela = 'inicio';
+  if (!['eventos', 'videos', 'depoimentos', 'contato'].includes(tela)) tela = 'inicio';
 
   document.querySelectorAll('[data-tela]').forEach(el => { el.hidden = el.dataset.tela !== tela; });
   document.querySelectorAll('.menu a').forEach(a => a.classList.toggle('ativa', a.hash === '#' + tela));
@@ -528,13 +518,6 @@ function mostrarTela() {
 }
 window.addEventListener('hashchange', mostrarTela);
 mostrarTela();
-
-// === TAXA POR BAIRRO ===
-const seletorBairro = document.getElementById('bairro');
-seletorBairro.add(new Option('Escolha o bairro *', ''));
-Object.entries(TAXAS_BAIRRO).forEach(([nome, taxa]) => seletorBairro.add(new Option(`${nome} (${formatarMoeda(taxa)})`, nome)));
-seletorBairro.add(new Option('Outro bairro (taxa a combinar)', 'Outro'));
-toggleAddress();
 
 // === ABERTO OU FECHADO ===
 function atualizarStatus() {
@@ -568,3 +551,24 @@ document.getElementById('instalar-btn').addEventListener('click', async () => {
     : 'Abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".';
   dica.hidden = false;
 });
+
+// === CARROSSEL DE VÍDEOS ===
+const trilhoVideos = document.getElementById('videos-track');
+const cartoesVideo = [...trilhoVideos.children];
+let videoAtual = 0;
+
+function mostrarVideo(i) {
+  videoAtual = (i + cartoesVideo.length) % cartoesVideo.length;
+  cartoesVideo.forEach((c, n) => c.classList.toggle('ativo', n === videoAtual));
+  trilhoVideos.style.transform = `translateX(calc(50% - var(--w) / 2 - ${videoAtual} * (var(--w) + 12px)))`;
+}
+function mudarVideo(passo) { mostrarVideo(videoAtual + passo); }
+
+cartoesVideo.forEach((c, n) => c.addEventListener('click', () => { if (n !== videoAtual) mostrarVideo(n); }));
+let inicioVideo = 0;
+trilhoVideos.addEventListener('touchstart', e => { inicioVideo = e.touches[0].clientX; }, { passive: true });
+trilhoVideos.addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - inicioVideo;
+  if (Math.abs(d) > 40) mudarVideo(d < 0 ? 1 : -1);
+}, { passive: true });
+mostrarVideo(1); // começa no do meio, com um borrado de cada lado
