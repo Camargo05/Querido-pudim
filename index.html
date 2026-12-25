@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Querido Pudim | Doçuras Artesanais</title>
 
   <meta name="description" content="Pudim artesanal cremoso e sem furinhos. Peça pelo WhatsApp, com entrega ou retirada." />
-  <meta name="theme-color" content="#FFFDF7" />
+  <meta name="theme-color" content="#1E110D" />
+  <script>try { if (localStorage.getItem('querido_pudim_tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}</script>
   <link rel="icon" href="logo-querido-pudim.jpg" />
 
   <link rel="manifest" href="manifest.json" />
@@ -24,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
 
@@ -37,16 +38,35 @@
         <span>Aberto para encomendas</span>
       </div>
     </a>
+    <button type="button" class="tema-btn" id="tema-btn" aria-label="Alternar tema claro e escuro">🌓</button>
     <button class="cart-btn" id="cart-btn-header" onclick="toggleCart()">
       Sacola (<span id="cart-count">0</span>)
     </button>
     <nav class="menu">
-      <a href="#inicio">Cardápio</a>
+      <button type="button" id="abrir-painel" aria-expanded="false" aria-controls="painel">Produtos ▾</button>
       <a href="#eventos">Eventos</a>
       <a href="#videos">Vídeos</a>
       <a href="#depoimentos">Avaliações</a>
       <a href="#contato">Contato</a>
     </nav>
+    <div class="painel" id="painel" hidden>
+      <div class="painel-lista">
+        <h4>Categorias</h4>
+        <button type="button" onclick="escolherNoMenu('individual')">Individuais</button>
+        <button type="button" onclick="escolherNoMenu('tradicional')">Pudins Tradicionais</button>
+        <button type="button" onclick="escolherNoMenu('especiais')">Kits &amp; Especiais</button>
+        <button type="button" onclick="escolherNoMenu('brigadeiros')">Bombons</button>
+      </div>
+      <div class="painel-lista">
+        <h4>Por preço</h4>
+        <button type="button" onclick="escolherNoMenu('todos', 0, 15)">Até R$ 15</button>
+        <button type="button" onclick="escolherNoMenu('todos', 0, 40)">Até R$ 40</button>
+        <button type="button" onclick="escolherNoMenu('todos', 40)">Acima de R$ 40</button>
+      </div>
+      <button type="button" class="painel-foto" onclick="escolherNoMenu('tradicional')"><img src="pudim-250g.jpeg" alt=""><span>Pudins</span></button>
+      <button type="button" class="painel-foto" onclick="escolherNoMenu('brigadeiros')"><img src="caixa-brigadeiros.jpg" alt=""><span>Bombons</span></button>
+      <button type="button" class="painel-tudo" onclick="escolherNoMenu('todos')">Ver todos os produtos ›</button>
+    </div>
   </header>
 
   <!-- HERO -->
@@ -84,9 +104,9 @@
     <div class="filters">
       <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
       <button class="filter-btn" onclick="filterProducts('individual', this)">Individuais</button>
-      <button class="filter-btn" onclick="filterProducts('tradicional', this)">Tradicional</button>
+      <button class="filter-btn" onclick="filterProducts('tradicional', this)">Pudins Tradicionais</button>
       <button class="filter-btn" onclick="filterProducts('especiais', this)">Kits & Especiais</button>
-      <button class="filter-btn" onclick="filterProducts('brigadeiros', this)">Brigadeiros</button>
+      <button class="filter-btn" onclick="filterProducts('brigadeiros', this)">Bombons</button>
     </div>
   </section>
 
@@ -235,21 +255,6 @@
     </div>
   </section>
 
-  <!-- DEPOIMENTOS / CARROSSEL -->
-  <section class="testimonials-section" data-tela="depoimentos">
-    <div class="section-header">
-      <span>Quem provou, aprovou</span>
-      <h2>O que dizem nossos clientes</h2>
-    </div>
-
-    <div class="carousel-wrapper" id="carousel-wrapper">
-      <button class="carousel-arrow prev" onclick="mudarSlide(-1)" aria-label="Depoimento anterior">‹</button>
-      <div class="carousel-track" id="carousel-track"></div>
-      <button class="carousel-arrow next" onclick="mudarSlide(1)" aria-label="Próximo depoimento">›</button>
-      <div class="carousel-dots" id="carousel-dots"></div>
-    </div>
-  </section>
-
   <!-- VÍDEOS -->
   <section class="how-section" data-tela="videos">
     <h2>Nossos vídeos</h2>
@@ -276,6 +281,13 @@
     </div>
   </section>
 
+  <!-- AVALIAÇÕES -->
+  <section class="how-section" data-tela="depoimentos">
+    <h2>Avaliações</h2>
+    <p>Já provou o nosso pudim? Conte o que achou.</p>
+    <a class="add-btn" style="display:inline-block;margin-top:14px;text-decoration:none" href="https://wa.me/5518996605580?text=Ol%C3%A1!%20Quero%20deixar%20minha%20avalia%C3%A7%C3%A3o%3A%20" target="_blank" rel="noopener">Enviar minha avaliação</a>
+  </section>
+
   <!-- CONTATO -->
   <section class="how-section" data-tela="contato">
     <h2>Fale com a gente</h2>
@@ -291,10 +303,34 @@
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    <img src="logo-querido-pudim.jpg" alt="Logo Querido Pudim">
-    <p><strong>Querido Pudim</strong> • Doçuras Artesanais</p>
-    <p><a href="https://wa.me/5518996605580" target="_blank" rel="noopener">WhatsApp: (18) 99660-5580</a> • <a href="https://www.instagram.com/queridoopudim/" target="_blank" rel="noopener">Instagram: @queridoopudim</a></p>
+  <footer class="rodape">
+    <div class="rodape-grid">
+      <div>
+        <img src="logo-querido-pudim.jpg" alt="Logo Querido Pudim">
+        <h3>Querido Pudim</h3>
+        <p>Doçuras artesanais, feitas com amor.</p>
+      </div>
+      <nav>
+        <h4>Navegue</h4>
+        <a href="#inicio">Cardápio</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#depoimentos">Avaliações</a>
+      </nav>
+      <div>
+        <h4>Atendimento</h4>
+        <p>Das 8h às 18h</p>
+        <p>Entrega ou retirada</p>
+        <p>Pix, cartão e dinheiro</p>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <p>Tire dúvidas e faça sua encomenda.</p>
+        <a class="rodape-btn" href="https://wa.me/5518996605580?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20ou%20sugest%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a href="https://www.instagram.com/queridoopudim/" target="_blank" rel="noopener">@queridoopudim</a>
+      </div>
+    </div>
+    <p class="rodape-fim">© 2026 Querido Pudim</p>
   </footer>
 
   <!-- BARRA FLUTUANTE DA SACOLA -->

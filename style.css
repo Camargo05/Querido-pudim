@@ -1219,3 +1219,109 @@ header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .videos-nav { display: flex; justify-content: center; gap: 16px; margin-top: 14px; }
 .videos-nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.6rem; cursor: pointer; }
 .videos-grid .reel { height: min(560px, 55vh); }
+
+/* === RODAPÉ PROFISSIONAL === */
+footer.rodape { width: 100%; background: #3e2723; color: #f3e6d8; padding: 36px 20px 108px; text-align: center; }
+.rodape-grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+.rodape h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin: 8px 0 4px; color: #fff; }
+.rodape h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #e9a85c; margin-bottom: 10px; }
+.rodape p { margin: 0 0 10px; color: #f3e6d8; }
+.rodape a { display: block; color: #f3e6d8; text-decoration: none; padding: 5px 0; }
+.rodape a:hover { color: #e9a85c; }
+.rodape .rodape-btn { display: inline-block; background: var(--accent); color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 600; margin-bottom: 6px; }
+.rodape .rodape-btn + a { display: block; }
+.rodape .rodape-fim { margin: 28px auto 0; padding-top: 16px; max-width: 960px; border-top: 1px solid rgba(255,255,255,.15); font-size: 0.78rem; opacity: .75; }
+footer.rodape { display: block; }
+.rodape-grid { width: 100%; }
+
+/* === RODAPÉ NO COMPUTADOR === */
+footer.rodape { border-top: 5px solid var(--accent); }
+@media (min-width: 800px) {
+  footer.rodape { padding: 48px 32px 100px; text-align: left; }
+  .rodape-grid { max-width: 1080px; grid-template-columns: 1.4fr .8fr 1fr 1.2fr; gap: 40px; }
+  .rodape-grid img { width: 84px; height: 84px; border-radius: 50%; margin: 0; }
+  .rodape .rodape-fim { max-width: 1080px; text-align: center; }
+  .rodape-grid > * + * { border-left: 1px solid rgba(255,255,255,.12); padding-left: 32px; }
+}
+
+/* === ACABAMENTO PROFISSIONAL === */
+header { backdrop-filter: blur(12px); box-shadow: 0 4px 18px rgba(62,39,35,.07); }
+[data-tela]:not([hidden]) { animation: entrarTela .5s ease; }
+@keyframes entrarTela { from { opacity: 0; translate: 0 14px; } }
+
+.how-section h2::after, .destaque h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 8px auto 16px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #e9a85c); }
+.destaque h2::after { margin: 4px 0 8px; }
+.destaque { width: calc(100% - 32px) !important; margin: 16px auto 0; padding: 16px; border-radius: 24px; background: linear-gradient(120deg, #fff, #fbeedc); box-shadow: 0 10px 30px rgba(62,39,35,.09); }
+
+.card, .guia div, .faq details, .menu a { transition: translate .3s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease; }
+@media (hover: hover) {
+  .card:hover, .guia div:hover { translate: 0 -6px; box-shadow: 0 16px 34px rgba(62,39,35,.14); }
+  .menu a:hover { color: var(--accent); }
+}
+.guia div { border: 1px solid rgba(200,122,43,.25); }
+.faq details[open] p { animation: entrarTela .35s ease; }
+
+.add-btn, .btn-primary, .whatsapp-btn, .quote-submit-btn, .rodape-btn { position: relative; overflow: hidden; }
+.add-btn::before, .btn-primary::before, .whatsapp-btn::before, .quote-submit-btn::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: brilho 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes brilho { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+
+.floating-cart-bar.show strong { animation: pulsar 2.4s ease-in-out infinite; }
+@keyframes pulsar { 50% { opacity: .65; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tela], .add-btn::before, .btn-primary::before, .whatsapp-btn::before, .quote-submit-btn::before, .floating-cart-bar strong, .hero-banner img, .hero-content > * { animation: none !important; }
+}
+.brand span.fechado::before { background: #b23b2e; box-shadow: 0 0 0 3px rgba(178,59,46,.18); }
+
+/* === BARRA E PAINEL DE PRODUTOS === */
+.menu { background: #3e2723; border-radius: 12px; padding: 4px; margin: 6px 0 8px; }
+.menu a, .menu > button { flex: 1; min-width: 0; max-width: 150px; padding: 9px 2px; background: none; border: 0; border-radius: 8px; color: #f3e6d8; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.menu a.ativa { color: #fff; background: var(--accent); border: 0; }
+.menu a:hover, .menu > button:hover, .menu > button[aria-expanded="true"] { color: #fff; background: #6d4033; }
+.painel { position: absolute; top: 100%; left: 0; right: 0; max-width: 960px; max-height: 65vh; overflow-y: auto; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #6d4033; border-radius: 0 0 20px 20px; box-shadow: 0 18px 36px rgba(62,39,35,.3); animation: entrarTela .25s ease; }
+.painel-lista { background: #3e2723; border-radius: 14px; padding: 12px; }
+.painel h4 { color: #e9a85c; font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.painel-lista button { display: block; width: 100%; text-align: left; background: none; border: 0; color: #f8ede2; font: inherit; font-size: .88rem; padding: 7px 0; cursor: pointer; }
+.painel-foto { position: relative; border: 0; padding: 0; height: 130px; border-radius: 14px; overflow: hidden; cursor: pointer; }
+.painel-foto img { width: 100%; height: 100%; object-fit: cover; }
+.painel-foto span { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px; background: rgba(62,39,35,.75); color: #fff; font-weight: 600; }
+.painel-tudo { grid-column: 1 / -1; border: 0; border-radius: 10px; padding: 12px; background: #e9a85c; color: #3e2723; font: inherit; font-weight: 700; cursor: pointer; }
+@media (min-width: 800px) {
+  .painel { grid-template-columns: 1fr 1fr 1.3fr 1.3fr; }
+  .painel-foto { height: auto; min-height: 190px; }
+  .painel-foto img { position: absolute; inset: 0; }
+}
+@media (max-width: 480px) { .menu a, .menu > button { font-size: .76rem; } }
+
+/* === BARRA CLARA E ALINHADA === */
+.menu { background: none; border-radius: 0; padding: 0; margin: 4px 0 0; }
+.menu a, .menu > button, .menu a.ativa { color: var(--text-muted); background: none; border-radius: 0; border-bottom: 3px solid transparent; }
+.menu a.ativa { color: var(--text-main); border-bottom: 3px solid var(--accent); }
+.menu a:hover, .menu > button:hover, .menu > button[aria-expanded="true"] { color: var(--accent); background: none; }
+.menu > button[aria-expanded="true"] { border-bottom-color: var(--accent); }
+.painel { max-width: 920px; top: calc(100% + 8px); padding: 18px; background: #fffdf9; border: 1px solid var(--border-soft); border-radius: 20px; box-shadow: 0 20px 44px rgba(62,39,35,.16); }
+.painel-lista { background: none; padding: 4px 8px; }
+.painel h4 { color: var(--accent); }
+.painel-lista button { color: var(--text-main); border-bottom: 1px solid var(--border-soft); }
+.painel-lista button:hover { color: var(--accent); }
+.painel-foto span { background: linear-gradient(transparent, rgba(62,39,35,.8)); padding-top: 28px; }
+.painel-tudo { background: var(--accent); color: #fff; }
+@media (max-width: 799px) { .painel { left: 8px; right: 8px; } }
+
+/* === TEMA ESCURO: CHOCOLATE, CARAMELO, CREME E MORANGO === */
+header { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 8px; }
+.tema-btn { align-self: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--badge-bg); cursor: pointer; }
+:root[data-tema="escuro"] { color-scheme: dark; --bg-color: #1E110D; --card-bg: #2E1B15; --accent: #D98A35; --accent-dark: #F0A84E; --text-main: #FBEBD5; --text-muted: #D3B49A; --border-soft: #4D2F23; --badge-bg: #3A231A; --shadow-sm: 0 4px 14px rgba(0,0,0,.3); --shadow-md: 0 12px 24px rgba(0,0,0,.45); }
+[data-tema="escuro"] body { background: radial-gradient(1200px 500px at 50% 0, #3a1f17, var(--bg-color) 70%) fixed var(--bg-color); color: var(--text-main); }
+[data-tema="escuro"] header { background: rgba(30,17,13,.94); }
+[data-tema="escuro"] :is(.card, .quote-card, .event-photo-card, .drawer, .modal-box, .video-card, .painel, input, select, textarea, .drawer-header, .checkout-form) { background-color: var(--card-bg); color: var(--text-main); border-color: var(--border-soft); }
+[data-tema="escuro"] .destaque { background: linear-gradient(120deg, #3a231a, #4a2620); }
+[data-tema="escuro"] :is(.filter-btn, .guia div, .highlight-box, .estimate-box) { background: var(--badge-bg); color: var(--text-main); border-color: var(--border-soft); }
+[data-tema="escuro"] .filter-btn.active { background: var(--accent); color: #2a1509; }
+[data-tema="escuro"] :is(h1, h2, h3, .price) { color: #FFE3B8; }
+[data-tema="escuro"] :is(.card-badge-float) { background: #B8405A; color: #fff; }
+[data-tema="escuro"] .floating-cart-bar { background: #5a2f22; border: 1px solid var(--accent); }
+[data-tema="escuro"] footer.rodape { background: #150b08; }
+[data-tema="escuro"] .cart-item { background: var(--badge-bg); border-color: var(--border-soft); }
+[data-tema="escuro"] .toast { background: #5a2f22; color: #FFF3E2; border: 1px solid var(--accent); }
+[data-tema="escuro"] .insta-link { background: #FBEBD5; color: #3E2723; }

@@ -3,7 +3,7 @@ const WHATSAPP_LOJA = "5518996605580";
 
 // Preencha para ativar. 0 = domingo ... 6 = sábado. Dia sem linha = fechado.
 // Exemplo: { 2: ['09:00', '18:00'], 6: ['09:00', '13:00'] }
-const HORARIOS = {};
+const HORARIOS = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(dia => [dia, ['08:00', '18:00']]));
 const produtos = [
   {
     id: 1,
@@ -34,11 +34,11 @@ const produtos = [
   },
   {
     id: 4,
-    nome: "Caixa de Brigadeiros Gourmet",
+    nome: "Caixa de Bombons Gourmet",
     categoria: "brigadeiros",
-    tag: "Preço a confirmar",
-    descricao: "Caixa com 10 brigadeiros gourmet sortidos.",
-    preco: 30.00, // PREÇO PROVISÓRIO: trocar pelo valor real
+    tag: "Gourmet",
+    descricao: "Caixa com 10 bombons gourmet sortidos.",
+    preco: 35.00,
     imagem: "caixa-brigadeiros.jpg"
   }
 ];
@@ -49,27 +49,10 @@ const PRECOS_REFERENCIA_EVENTO = {
   "Forma 1,2kg": 65.00
 };
 
-const depoimentos = [
-  {
-    estrelas: "★★★★★",
-    texto: "O pudim mais cremoso que já provei! Bem lisinho, sem furinhos e a calda no ponto certo, nada enjoativa.",
-    autor: "Mariana Souza",
-    origem: "Cliente via Instagram"
-  },
-  {
-    estrelas: "★★★★★",
-    texto: "Pedi o tamanho família para o almoço de domingo e não sobrou nem um pedaço. Atendimento super rápido!",
-    autor: "Carlos Henrique",
-    origem: "Cliente via WhatsApp"
-  },
-  {
-    estrelas: "★★★★★",
-    texto: "A caixa degustação é maravilhosa para dar de presente. Embalagem linda e cada sabor mais gostoso que o outro.",
-    autor: "Fernanda Lima",
-    origem: "Cliente via Instagram"
-  }
-];
 
+
+let precoMin = 0;
+let precoMax = Infinity;
 let categoriaAtual = 'todos';
 let carrinho = JSON.parse(localStorage.getItem('querido_pudim_cart')) || [];
 carrinho = carrinho.flatMap(item => {
@@ -108,9 +91,12 @@ function aplicarFiltros() {
   catalog.innerHTML = '';
 
   const filtrados = produtos.filter(p => {
-    const matchCategoria = categoriaAtual === 'todos' || p.categoria.toLowerCase() === categoriaAtual;
+    const ehPudim = p.nome.startsWith('Pudim');
+    const matchCategoria = categoriaAtual === 'todos' || p.categoria === categoriaAtual
+      || (categoriaAtual === 'tradicional' && ehPudim)
+      || (categoriaAtual === 'especiais' && p.categoria === 'brigadeiros');
     const matchBusca = p.nome.toLowerCase().includes(termo) || p.descricao.toLowerCase().includes(termo);
-    return matchCategoria && matchBusca;
+    return matchCategoria && matchBusca && p.preco >= precoMin && p.preco <= precoMax;
   });
 
   if (filtrados.length === 0) {
@@ -144,6 +130,8 @@ function aplicarFiltros() {
 
 function filterProducts(categoria, btn) {
   categoriaAtual = categoria.toLowerCase();
+  precoMin = 0;
+  precoMax = Infinity;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   aplicarFiltros();
@@ -187,65 +175,6 @@ function enviarOrcamentoWhatsApp(event) {
 
   const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
   window.open(url, '_blank');
-}
-
-// === CARROSSEL DE DEPOIMENTOS ===
-function renderizarDepoimentos() {
-  const track = document.getElementById('carousel-track');
-  const dots = document.getElementById('carousel-dots');
-
-  track.innerHTML = depoimentos.map(d => `
-    <div class="testimonial-slide">
-      <div class="stars">${d.estrelas}</div>
-      <p class="testimonial-text">"${d.texto}"</p>
-      <div class="testimonial-author">${d.autor}</div>
-      <div class="testimonial-source">${d.origem}</div>
-    </div>
-  `).join('');
-
-  dots.innerHTML = depoimentos.map((_, idx) => `
-    <button class="dot ${idx === 0 ? 'active' : ''}" onclick="irParaSlide(${idx})" aria-label="Ir para depoimento ${idx + 1}"></button>
-  `).join('');
-
-  iniciarAutoplay();
-
-  const wrapper = document.getElementById('carousel-wrapper');
-  wrapper.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
-  wrapper.addEventListener('mouseleave', iniciarAutoplay);
-}
-
-function atualizarCarrossel() {
-  const track = document.getElementById('carousel-track');
-  track.style.transform = `translateX(-${slideAtual * 100}%)`;
-
-  document.querySelectorAll('.dot').forEach((dot, idx) => {
-    dot.classList.toggle('active', idx === slideAtual);
-  });
-}
-
-function mudarSlide(delta) {
-  slideAtual = (slideAtual + delta + depoimentos.length) % depoimentos.length;
-  atualizarCarrossel();
-  reiniciarAutoplay();
-}
-
-function irParaSlide(indice) {
-  slideAtual = indice;
-  atualizarCarrossel();
-  reiniciarAutoplay();
-}
-
-function iniciarAutoplay() {
-  clearInterval(autoplayTimer);
-  autoplayTimer = setInterval(() => {
-    slideAtual = (slideAtual + 1) % depoimentos.length;
-    atualizarCarrossel();
-  }, 5000);
-}
-
-function reiniciarAutoplay() {
-  clearInterval(autoplayTimer);
-  iniciarAutoplay();
 }
 
 // === MODAL DE DETALHES ===
@@ -477,7 +406,7 @@ document.getElementById('order-date').min = document.getElementById('quote-date'
 carregarDadosCliente();
 aplicarFiltros();
 atualizarEstimativaEvento();
-renderizarDepoimentos();
+
 atualizarCarrinho();
 
 // === ANIMAÇÕES ===
@@ -494,15 +423,6 @@ document.querySelectorAll('.how-section, .how-section li, .section-header, .even
     el.classList.add('revelar');
     revelador.observe(el);
   });
-
-// Arrastar os depoimentos com o dedo
-let toqueX = 0;
-const areaDepoimentos = document.getElementById('carousel-wrapper');
-areaDepoimentos.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
-areaDepoimentos.addEventListener('touchend', e => {
-  const distancia = e.changedTouches[0].clientX - toqueX;
-  if (Math.abs(distancia) > 50) mudarSlide(distancia < 0 ? 1 : -1);
-}, { passive: true });
 
 // === TELAS ===
 function mostrarTela() {
@@ -572,3 +492,34 @@ trilhoVideos.addEventListener('touchend', e => {
   if (Math.abs(d) > 40) mudarVideo(d < 0 ? 1 : -1);
 }, { passive: true });
 mostrarVideo(1); // começa no do meio, com um borrado de cada lado
+
+// === PAINEL DE PRODUTOS ===
+const painel = document.getElementById('painel');
+const botaoPainel = document.getElementById('abrir-painel');
+function abrirPainel(abrir) {
+  painel.hidden = !abrir;
+  botaoPainel.setAttribute('aria-expanded', abrir);
+}
+function escolherNoMenu(categoria, min = 0, max = Infinity) {
+  categoriaAtual = categoria;
+  precoMin = min;
+  precoMax = max;
+  document.getElementById('search-input').value = '';
+  document.querySelectorAll('.filter-btn').forEach(b =>
+    b.classList.toggle('active', b.getAttribute('onclick').includes(`'${categoria}'`)));
+  aplicarFiltros();
+  abrirPainel(false);
+  if (location.hash === '#controls') document.getElementById('controls').scrollIntoView();
+  else location.hash = 'controls';
+}
+botaoPainel.addEventListener('click', () => abrirPainel(painel.hidden));
+document.addEventListener('click', e => { if (!e.target.closest('#painel, #abrir-painel')) abrirPainel(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirPainel(false); });
+window.addEventListener('hashchange', () => abrirPainel(false));
+
+// === TEMA CLARO / ESCURO ===
+document.getElementById('tema-btn').addEventListener('click', () => {
+  const raiz = document.documentElement;
+  raiz.dataset.tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+  try { localStorage.setItem('querido_pudim_tema', raiz.dataset.tema); } catch (e) {}
+});
