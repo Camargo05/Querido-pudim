@@ -1,6 +1,18 @@
 // === CONFIGURAÇÕES & DADOS ===
 const WHATSAPP_LOJA = "5518996605580";
 
+// Preencha para ativar. 0 = domingo ... 6 = sábado. Dia sem linha = fechado.
+// Exemplo: { 2: ['09:00', '18:00'], 6: ['09:00', '13:00'] }
+const HORARIOS = {};
+// Exemplo: { 'Centro': 5, 'Vila Nova': 8 }
+const TAXAS_BAIRRO = {};
+
+function bairroEscolhido() {
+  const entrega = document.getElementById('delivery-type').value === 'Entrega';
+  return entrega ? document.getElementById('bairro').value : '';
+}
+function taxaEntrega() { return TAXAS_BAIRRO[bairroEscolhido()] || 0; }
+
 const produtos = [
   {
     id: 1,
@@ -327,7 +339,7 @@ function atualizarCarrinho() {
   const totalValor = carrinho.reduce((acc, item) => acc + (item.preco * item.qtd), 0);
 
   countEl.innerText = totalItens;
-  totalEl.innerText = formatarMoeda(totalValor);
+  totalEl.innerText = formatarMoeda(totalValor + (totalItens ? taxaEntrega() : 0));
 
   document.getElementById('floating-cart-count').innerText =
     totalItens === 1 ? '1 item na sacola' : `${totalItens} itens na sacola`;
@@ -368,7 +380,11 @@ function closeCartOnOutside(e) {
 function toggleAddress() {
   const tipo = document.getElementById('delivery-type').value;
   document.getElementById('client-address').style.display = tipo === 'Entrega' ? 'block' : 'none';
-  document.getElementById('fee-note').style.display = tipo === 'Entrega' ? 'block' : 'none';
+  const temBairros = Object.keys(TAXAS_BAIRRO).length > 0;
+  document.getElementById('bairro').style.display = temBairros && tipo === 'Entrega' ? 'block' : 'none';
+  const nota = document.getElementById('fee-note');
+  nota.style.display = tipo === 'Entrega' && !taxaEntrega() ? 'block' : 'none';
+  atualizarCarrinho();
 }
 
 function toggleChangeField() {
@@ -413,6 +429,10 @@ function sendWhatsApp() {
     alert('Por favor, informe seu nome.');
     return;
   }
+  if (tipo === 'Entrega' && Object.keys(TAXAS_BAIRRO).length && !bairroEscolhido()) {
+    alert('Por favor, escolha o bairro.');
+    return;
+  }
   if (tipo === 'Entrega' && !endereco) {
     alert('Por favor, informe o endereço para entrega.');
     return;
@@ -443,8 +463,11 @@ function sendWhatsApp() {
   if (obs) {
     mensagem += `*Obs:* ${obs}\n`;
   }
-  mensagem += `\n*Total dos itens:* ${formatarMoeda(total)}`;
-  if (tipo === 'Entrega') mensagem += ` (+ taxa de entrega a combinar)`;
+  const taxa = taxaEntrega();
+  if (bairroEscolhido()) mensagem += `*Bairro:* ${bairroEscolhido()}\n`;
+  if (taxa) mensagem += `*Taxa de entrega:* ${formatarMoeda(taxa)}\n`;
+  mensagem += `\n*Total:* ${formatarMoeda(total + taxa)}`;
+  if (tipo === 'Entrega' && !taxa) mensagem += ` (+ taxa de entrega a combinar)`;
 
   const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
   window.open(url, '_blank');
@@ -505,3 +528,43 @@ function mostrarTela() {
 }
 window.addEventListener('hashchange', mostrarTela);
 mostrarTela();
+
+// === TAXA POR BAIRRO ===
+const seletorBairro = document.getElementById('bairro');
+seletorBairro.add(new Option('Escolha o bairro *', ''));
+Object.entries(TAXAS_BAIRRO).forEach(([nome, taxa]) => seletorBairro.add(new Option(`${nome} (${formatarMoeda(taxa)})`, nome)));
+seletorBairro.add(new Option('Outro bairro (taxa a combinar)', 'Outro'));
+toggleAddress();
+
+// === ABERTO OU FECHADO ===
+function atualizarStatus() {
+  if (!Object.keys(HORARIOS).length) return;
+  const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const hora = agora.toTimeString().slice(0, 5);
+  const faixa = HORARIOS[agora.getDay()];
+  const aberto = !!faixa && hora >= faixa[0] && hora < faixa[1];
+  const status = document.querySelector('.brand span');
+  status.textContent = aberto ? 'Aberto agora' : 'Fechado, deixe seu pedido';
+  status.classList.toggle('fechado', !aberto);
+}
+atualizarStatus();
+setInterval(atualizarStatus, 60000);
+
+// === INSTALAR NA TELA INICIAL ===
+let pedidoInstalacao = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalacao = e; });
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  document.getElementById('instalar-area').hidden = true;
+}
+document.getElementById('instalar-btn').addEventListener('click', async () => {
+  if (pedidoInstalacao) {
+    pedidoInstalacao.prompt();
+    pedidoInstalacao = null;
+    return;
+  }
+  const dica = document.getElementById('instalar-dica');
+  dica.textContent = /iphone|ipad/i.test(navigator.userAgent)
+    ? 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".'
+    : 'Abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial".';
+  dica.hidden = false;
+});

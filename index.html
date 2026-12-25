@@ -9,6 +9,9 @@
   <meta name="theme-color" content="#FFFDF7" />
   <link rel="icon" href="logo-querido-pudim.jpg" />
 
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
   <!-- Open Graph / Preview no WhatsApp e Instagram -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Querido Pudim | Doçuras Artesanais" />
@@ -253,6 +256,10 @@
       <a class="btn-primary" href="https://wa.me/5518996605580" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       <a class="btn-primary" href="https://www.instagram.com/queridoopudim/" target="_blank" rel="noopener">Ver o Instagram</a>
     </div>
+    <div id="instalar-area">
+      <button class="add-btn" id="instalar-btn" type="button">Instalar na tela inicial</button>
+      <p id="instalar-dica" hidden></p>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -309,6 +316,7 @@
           <option value="Entrega">Entrega (Delivery)</option>
           <option value="Retirada">Retirada no local</option>
         </select>
+        <select id="bairro" onchange="toggleAddress()" style="display:none"></select>
         <input type="text" id="client-address" placeholder="Endereço completo para entrega *" oninput="salvarDadosCliente()" />
         <label class="date-label">Para quando? (vazio = o quanto antes)
           <input type="date" id="order-date" />
@@ -324,7 +332,7 @@
         <p class="delivery-fee-note" id="fee-note">A taxa de entrega é combinada pelo WhatsApp e não está no total.</p>
 
         <div class="total-row">
-          <span>Total dos itens:</span>
+          <span>Total:</span>
           <span id="cart-total">R$ 0,00</span>
         </div>
 
